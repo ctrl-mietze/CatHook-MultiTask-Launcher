@@ -1,35 +1,18 @@
-<p align="center">
-  <img src="docs/assets/banner.svg" alt="MultiTask" width="100%">
+<p>
+  <img src="docs/assets/banner.svg" alt="CatHook MultiTask" width="100%">
 </p>
 
-<p align="center">
-  <strong>English</strong> · <a href="README_DE.md">German</a>
-</p>
+**English** · [Deutsch](README_DE.md) · [Downloads](https://github.com/ctrl-mietze/CatHook-MultiTask-Launcher/releases/latest)
 
-<p align="center">
-  <a href="https://github.com/ctrl-mietze/CatHook-MultiTask-Launcher/releases/latest"><img src="https://img.shields.io/github/v/release/ctrl-mietze/CatHook-MultiTask-Launcher?style=for-the-badge&color=F59E42&label=Release" alt="Release"></a>
-  <img src="https://img.shields.io/badge/Android-9–16-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 9–16">
-  <img src="https://img.shields.io/badge/LSPosed-required-7C3AED?style=for-the-badge" alt="LSPosed required">
-</p>
+MultiTask opens the same Android app in a separate task without switching user profiles. Open an app in the MultiTask workspace or let Android manage its task.
 
-<p align="center"><strong>Open the same Android app as additional tasks in the same user profile.</strong></p>
+## Two ways to launch
 
-MultiTask is an Android multi-task launcher with LSPosed System Framework reinforcement, optional root-assisted launching and a learned fallback pipeline. It resolves more than one possible launcher activity, remembers which method works for each package and only uses slower compatibility checks when requested.
+- **Start as my task** opens the app in a window in the MultiTask workspace.
+- **Start as app’s own task** opens the app as a separate Android task. See running tasks in Task Manager.
+- **Legacy / Easy Mode** keeps the original app-first flow.
 
-## ✨ V2.0.0.0
-
-V2 is the CatCore generation of MultiTask: two separate launch models, a MultiTask-owned Workspace, an LSPosed-native Android task bridge, a dedicated `:framework` process, live Task Manager and compatibility tooling.
-
-- **Start as my task** — CatCore Workspace + VirtualDisplay windows.
-- **Start as app's own task** — verified real Android task targets through the System Framework bridge.
-- **Task Manager + Manage Activity** — inspect tasks and move into deeper Workspace management.
-- **CatCore Framework** — app catalog, session state, Framework Viewer, Stability Guard and Stability Guard+.
-- **Compatibility first** — Full Scan profiles, bounded fallbacks and framework-managed process defaults.
-- **Optional Root Module** — explicit systemless root-backed fallback and telemetry controls.
-- **Legacy / Easy Mode** — classic app-first workflow using the current V2 backend.
-- **UI Created UI (idk i like it)** — complete CatCore visual redesign with custom dialogs and animated screens.
-
-## ▶ How to start
+## How to start
 
 The README stays short on purpose. The setup and start methods each have their own guide:
 
@@ -39,7 +22,7 @@ The README stays short on purpose. The setup and start methods each have their o
 - **[Optional Root Module](docs/tutorials/ROOT_MODULE.md)**
 - **[Legacy / Easy Mode](docs/tutorials/LEGACY_EASY_MODE.md)**
 
-## 🧩 LSPosed setup
+## LSPosed setup
 
 Enable the integrated MultiTask module and keep **MultiTask + System Framework** in scope. A userspace/soft reboot is recommended whenever the already-running System Framework needs to load a changed hook implementation.
 
@@ -47,7 +30,7 @@ Normal target apps do not need to be selected just to use the V2 system task bri
 
 > Android still has final authority over activity/task behavior. Restrictive launch modes, secure surfaces and OEM behavior can limit duplicate tasks or VirtualDisplay hosting.
 
-## 🛠️ Build
+## Build
 
 ### Android Studio
 
@@ -64,7 +47,7 @@ chmod +x build-termux.sh
 ./build-termux.sh
 ```
 
-## ⚙️ Technical details
+## Technical details
 
 | Property | Value |
 |---|---|
@@ -75,6 +58,6 @@ chmod +x build-termux.sh
 | Xposed API | 82 |
 | Default LSPosed scope | MultiTask + System Framework |
 
-## 🔒 Privacy
+## Privacy
 
 MultiTask contains no ads, tracking or telemetry. It does not replace system files or modify third-party APKs. Optional runtime tuning uses Android's configuration interface and can be reset to system defaults.

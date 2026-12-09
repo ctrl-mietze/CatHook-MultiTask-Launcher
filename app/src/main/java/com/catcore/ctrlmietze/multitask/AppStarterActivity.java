@@ -5,10 +5,10 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -27,6 +27,8 @@ public final class AppStarterActivity extends AppCompatActivity {
     private TextView compatibilityText;
     private AppAdapter adapter;
     private TextView appCount;
+    private TextView appListMessage;
+    private boolean initialLoadPending;
     private EditText searchBox;
     private BroadcastReceiver catalogReceiver;
 
@@ -42,13 +44,15 @@ public final class AppStarterActivity extends AppCompatActivity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(dp(16), dp(16), dp(16), 0);
         root.setBackground(CatUi.background());
+        CatUi.applyInsets(root, true);
 
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
         root.addView(header);
 
         Button back = CatUi.secondaryButton(this, "‹");
-        header.addView(back, new LinearLayout.LayoutParams(dp(46), dp(46)));
+        header.addView(back, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        back.setContentDescription("Back");
         back.setOnClickListener(v -> finish());
 
         LinearLayout titles = new LinearLayout(this);
@@ -57,46 +61,38 @@ public final class AppStarterActivity extends AppCompatActivity {
         tp.leftMargin = dp(12);
         header.addView(titles, tp);
 
-        titles.addView(CatUi.text(this, "App Starter", 28, CatUi.TEXT, true));
+        TextView title = CatUi.text(this, "Apps", 28, CatUi.TEXT, true);
+        title.setAccessibilityHeading(true);
+        titles.addView(title);
         titles.addView(CatUi.text(this,
-                "Choose an app and its exact task target",
-                12, CatUi.MUTED, false));
+                "Choose an app to open",
+                14, CatUi.MUTED, false));
 
         appCount = CatUi.pill(this,
                 apps.isEmpty() ? "…" : String.valueOf(apps.size()),
-                Color.rgb(48, 57, 82));
+                CatUi.SURFACE_2);
         header.addView(appCount, new LinearLayout.LayoutParams(dp(58), dp(34)));
-
-        LinearLayout info = CatUi.card(this);
-        info.setBackground(CatUi.dashboard(this));
-        LinearLayout.LayoutParams ip = CatUi.cardParams(this);
-        ip.topMargin = dp(14);
-        root.addView(info, ip);
-
-        info.addView(CatUi.text(this,
-                "Start apps your way", 18, CatUi.TEXT, true));
-        TextView hint = CatUi.text(this,
-                "Tap ×1…×8 to set the target task count, then START. "
-                        + "The selected V2 mode is used automatically.",
-                12, Color.rgb(194, 205, 231), false);
-        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(-1, -2);
-        hp.topMargin = dp(5);
-        info.addView(hint, hp);
 
         searchBox = new EditText(this);
         searchBox.setSingleLine(true);
         searchBox.setHint("Search apps or packages");
         searchBox.setTextColor(CatUi.TEXT);
-        searchBox.setHintTextColor(Color.rgb(118, 131, 156));
+        searchBox.setHintTextColor(CatUi.MUTED);
         searchBox.setTextSize(14);
         searchBox.setPadding(dp(16), 0, dp(16), 0);
         searchBox.setBackground(CatUi.stroke(
-                this, CatUi.SURFACE, 18, Color.rgb(42, 49, 69)));
+                this, CatUi.SURFACE, 16, CatUi.LINE));
         LinearLayout.LayoutParams searchParams =
-                new LinearLayout.LayoutParams(-1, dp(52));
+                new LinearLayout.LayoutParams(-1, -2);
+        searchBox.setMinHeight(dp(52));
         searchParams.topMargin = dp(12);
         searchParams.bottomMargin = dp(4);
         root.addView(searchBox, searchParams);
+
+        appListMessage = CatUi.text(this, "", 14, CatUi.MUTED, false);
+        appListMessage.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        appListMessage.setPadding(0, dp(12), 0, dp(8));
+        root.addView(appListMessage, new LinearLayout.LayoutParams(-1, -2));
 
         RecyclerView list = new RecyclerView(this);
         list.setLayoutManager(new LinearLayoutManager(this));
@@ -108,11 +104,14 @@ public final class AppStarterActivity extends AppCompatActivity {
 
         adapter = new AppAdapter(this, apps);
         list.setAdapter(adapter);
+        initialLoadPending = apps.isEmpty();
+        refreshAppListMessage();
 
         searchBox.addTextChangedListener(new android.text.TextWatcher() {
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 adapter.filter(s == null ? "" : s.toString());
+                refreshAppListMessage();
             }
             public void afterTextChanged(android.text.Editable editable) {}
         });
@@ -307,7 +306,18 @@ public final class AppStarterActivity extends AppCompatActivity {
         String query = searchBox == null || searchBox.getText() == null
                 ? "" : searchBox.getText().toString();
         adapter.filter(query);
+        initialLoadPending = false;
         appCount.setText(String.valueOf(apps.size()));
+        refreshAppListMessage();
+    }
+
+    private void refreshAppListMessage() {
+        boolean empty = adapter.getItemCount() == 0;
+        appListMessage.setVisibility(empty ? View.VISIBLE : View.GONE);
+        if (!empty) return;
+        String query = searchBox.getText().toString().trim();
+        appListMessage.setText(initialLoadPending ? "Loading apps…"
+                : query.isEmpty() ? "No apps available." : "No apps match your search.");
     }
 
     private int dp(int value) {
