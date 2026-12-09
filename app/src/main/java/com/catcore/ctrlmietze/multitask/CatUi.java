@@ -12,17 +12,20 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 public final class CatUi {
-    public static final int BG = Color.rgb(7, 9, 14);
-    public static final int SURFACE = Color.rgb(15, 19, 29);
-    public static final int SURFACE_2 = Color.rgb(23, 29, 43);
-    public static final int SURFACE_3 = Color.rgb(31, 39, 57);
-    public static final int TEXT = Color.rgb(247, 249, 255);
-    public static final int MUTED = Color.rgb(157, 170, 194);
-    public static final int ACCENT = Color.rgb(110, 133, 255);
-    public static final int ACCENT_2 = Color.rgb(116, 83, 255);
-    public static final int GOOD = Color.rgb(71, 214, 156);
-    public static final int WARN = Color.rgb(255, 190, 82);
-    public static final int BAD = Color.rgb(255, 101, 124);
+    public static final int BG = 0xFF000000;
+    public static final int SURFACE = 0xFF131117;
+    public static final int SURFACE_2 = 0xFF1D1924;
+    public static final int SURFACE_3 = 0xFF282230;
+    public static final int TEXT = 0xFFF6F2FA;
+    public static final int MUTED = 0xFFBFB5C9;
+    public static final int ACCENT = 0xFFCDB5FF;
+    public static final int ACCENT_2 = 0xFFB398EF;
+    public static final int GOOD = 0xFFA3E1BF;
+    public static final int WARN = 0xFFF0CA8A;
+    public static final int BAD = 0xFFFFABB9;
+
+    public static final int LINE = 0xFF302938;
+    public static final int ON_ACCENT = 0xFF221434;
 
     private CatUi() {}
 
@@ -33,32 +36,33 @@ public final class CatUi {
     }
 
     public static GradientDrawable background() {
-        GradientDrawable d = new GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                new int[]{Color.rgb(5, 7, 12), Color.rgb(9, 12, 22), Color.rgb(11, 9, 20)});
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(BG);
         return d;
     }
 
     public static GradientDrawable hero(Activity a) {
-        GradientDrawable d = new GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                new int[]{Color.rgb(35, 44, 86), Color.rgb(47, 34, 96), Color.rgb(20, 28, 54)});
-        d.setCornerRadius(dp(a, 28));
-        d.setStroke(dp(a, 1), Color.rgb(68, 80, 132));
-        return d;
+        return stroke(a, SURFACE_2, 20, LINE);
     }
 
     public static GradientDrawable dashboard(Activity a) {
-        GradientDrawable d = new GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                new int[]{
-                        Color.rgb(20, 31, 63),
-                        Color.rgb(28, 29, 69),
-                        Color.rgb(18, 48, 61)
-                });
-        d.setCornerRadius(dp(a, 26));
-        d.setStroke(dp(a, 1), Color.rgb(61, 83, 132));
-        return d;
+        return hero(a);
+    }
+
+    /** Apply system-bar and keyboard padding to edge-to-edge screens without accumulating it. */
+    public static void applyInsets(View view, boolean includeKeyboard) {
+        final int left = view.getPaddingLeft(), top = view.getPaddingTop();
+        final int right = view.getPaddingRight(), bottom = view.getPaddingBottom();
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+            int types = androidx.core.view.WindowInsetsCompat.Type.systemBars()
+                    | androidx.core.view.WindowInsetsCompat.Type.displayCutout();
+            if (includeKeyboard) types |= androidx.core.view.WindowInsetsCompat.Type.ime();
+            androidx.core.graphics.Insets spacing = insets.getInsets(types);
+            v.setPadding(left + spacing.left, top + spacing.top,
+                    right + spacing.right, bottom + spacing.bottom);
+            return insets;
+        });
+        androidx.core.view.ViewCompat.requestApplyInsets(view);
     }
 
     public static GradientDrawable shape(Activity a, int color, int radius) {
@@ -97,17 +101,15 @@ public final class CatUi {
         Button b = new Button(a);
         b.setText(label);
         b.setAllCaps(false);
-        b.setTextColor(Color.WHITE);
-        b.setTextSize(14);
-        b.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        b.setTextColor(android.content.res.ColorStateList.valueOf(ON_ACCENT));
+        b.setTextSize(15);
+        b.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         b.setGravity(Gravity.CENTER);
-        GradientDrawable d = new GradientDrawable(
-                GradientDrawable.Orientation.LEFT_RIGHT,
-                new int[]{ACCENT, ACCENT_2});
-        d.setCornerRadius(dp(a, 18));
-        b.setBackground(d);
+        b.setMinHeight(dp(a, 52));
+        b.setBackground(new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(0x33221434),
+                shape(a, ACCENT, 16), null));
         b.setStateListAnimator(null);
-        b.setElevation(dp(a, 2));
         return b;
     }
 
@@ -118,7 +120,10 @@ public final class CatUi {
         b.setTextColor(TEXT);
         b.setTextSize(14);
         b.setGravity(Gravity.CENTER);
-        b.setBackground(stroke(a, SURFACE_2, 18, Color.rgb(60, 70, 96)));
+        b.setMinHeight(dp(a, 48));
+        b.setBackground(new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(0x33CDB5FF),
+                stroke(a, SURFACE, 16, LINE), null));
         b.setStateListAnimator(null);
         return b;
     }
@@ -127,14 +132,13 @@ public final class CatUi {
         LinearLayout card = new LinearLayout(a);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(a, 16), dp(a, 15), dp(a, 16), dp(a, 15));
-        card.setBackground(stroke(a, SURFACE, 22, Color.rgb(36, 43, 60)));
-        card.setElevation(dp(a, 2));
+        card.setBackground(stroke(a, SURFACE, 16, LINE));
         return card;
     }
 
     public static TextView section(Activity a, String value) {
-        TextView t = text(a, value.toUpperCase(), 11, Color.rgb(137, 155, 255), true);
-        t.setLetterSpacing(0.08f);
+        TextView t = text(a, value, 12, ACCENT, true);
+        t.setLetterSpacing(0.025f);
         return t;
     }
 

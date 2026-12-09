@@ -1,4 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090909"/><stop offset="1" stop-color="#18100a"/></linearGradient><radialGradient id="glow"><stop stop-color="#ff9d28" stop-opacity=".35"/><stop offset="1" stop-color="#ff9d28" stop-opacity="0"/></radialGradient></defs>
-<rect width="1200" height="320" rx="30" fill="url(#g)"/><circle cx="170" cy="160" r="185" fill="url(#glow)"/><circle cx="170" cy="160" r="112" fill="none" stroke="#ff9d28" stroke-width="3" opacity=".75"/><path d="M116 189v-74l34 25 20-8 20 8 34-25v74c0 35-24 57-54 57s-54-22-54-57Z" fill="#111" stroke="#ffad46" stroke-width="7"/><path d="M139 178l18 7-18 7m62-14-18 7 18 7" fill="none" stroke="#ffb454" stroke-width="6" stroke-linecap="round"/><circle cx="154" cy="169" r="5" fill="#ffd089"/><circle cx="186" cy="169" r="5" fill="#ffd089"/><text x="330" y="135" fill="#fff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="64" font-weight="800">CatCore MultiTask</text><text x="334" y="190" fill="#f7ae57" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="600">One app. One user. Another Android task.</text><text x="334" y="235" fill="#a5a9b3" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20">Root launcher + optional LSPosed quick action</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="304" viewBox="0 0 1000 304" role="img" aria-labelledby="title description">
+  <title id="title">CatHook MultiTask</title>
+  <desc id="description">An Android task launcher. Lavender line-art cat on a near-black field.</desc>
+  <rect x="1" y="1" width="998" height="302" rx="26" fill="#100E14" stroke="#302938" stroke-width="2"/>
+  <path d="M56 59h42" stroke="#CDB5FF" stroke-width="3" stroke-linecap="round"/>
+  <g font-family="system-ui, Segoe UI, sans-serif">
+    <text x="54" y="107" fill="#CDB5FF" font-size="24" font-weight="600">CatHook</text>
+    <text x="51" y="186" fill="#F6F2FA" font-size="78" font-weight="700" letter-spacing="-3">MultiTask</text>
+    <text x="55" y="233" fill="#BFB5C9" font-size="24">A task launcher for Android</text>
+  </g>
+  <g fill="none" stroke="#3B3147" stroke-width="2">
+    <rect x="735" y="64" width="141" height="132" rx="20"/>
+    <rect x="757" y="86" width="141" height="132" rx="20" fill="#17131E"/>
+    <rect x="779" y="108" width="141" height="132" rx="20" fill="#1D1924" stroke="#6D5788"/>
+  </g>
+  <g fill="none" stroke="#CDB5FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M815 181v-31l19 13 16-4 16 4 19-13v31c0 20-16 32-35 32s-35-12-35-32Z"/>
+    <path d="M834 185h3m26 0h3m-19 10h6"/>
+  </g>
 </svg>

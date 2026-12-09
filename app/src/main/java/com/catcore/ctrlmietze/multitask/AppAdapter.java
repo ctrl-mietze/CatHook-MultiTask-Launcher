@@ -1,6 +1,5 @@
 package com.catcore.ctrlmietze.multitask;
 
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.view.Gravity;
 import android.view.View;
@@ -53,8 +52,10 @@ public final class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
     @Override
     public Holder onCreateViewHolder(ViewGroup parent, int viewType) {
         LinearLayout row = CatUi.card(activity);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
+        android.content.res.Configuration config = activity.getResources().getConfiguration();
+        boolean stackControls = config.screenWidthDp < 360 || config.fontScale >= 1.3f;
+        row.setOrientation(stackControls ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
+        row.setGravity(stackControls ? Gravity.NO_GRAVITY : Gravity.CENTER_VERTICAL);
         row.setPadding(dp(13), dp(11), dp(10), dp(11));
 
         RecyclerView.LayoutParams params = new RecyclerView.LayoutParams(-1, -2);
@@ -62,22 +63,29 @@ public final class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
         params.bottomMargin = dp(5);
         row.setLayoutParams(params);
 
+        LinearLayout identity = new LinearLayout(activity);
+        identity.setGravity(Gravity.CENTER_VERTICAL);
+        row.addView(identity, stackControls
+                ? new LinearLayout.LayoutParams(-1, -2)
+                : new LinearLayout.LayoutParams(0, -2, 1));
+
         ImageView icon = new ImageView(activity);
-        row.addView(icon, new LinearLayout.LayoutParams(dp(46), dp(46)));
+        icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        identity.addView(icon, new LinearLayout.LayoutParams(dp(40), dp(40)));
 
         LinearLayout labels = new LinearLayout(activity);
         labels.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(0, -2, 1);
         labelParams.leftMargin = dp(12);
         labelParams.rightMargin = dp(8);
-        row.addView(labels, labelParams);
+        identity.addView(labels, labelParams);
 
         TextView name = CatUi.text(activity, "", 15, CatUi.TEXT, true);
-        name.setSingleLine(true);
+        name.setMaxLines(stackControls ? 2 : 1);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         labels.addView(name);
 
-        TextView packageName = CatUi.text(activity, "", 10, CatUi.MUTED, false);
+        TextView packageName = CatUi.text(activity, "", 12, CatUi.MUTED, false);
         packageName.setSingleLine(true);
         packageName.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams packageParams = new LinearLayout.LayoutParams(-1, -2);
@@ -86,16 +94,24 @@ public final class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
 
         LinearLayout controls = new LinearLayout(activity);
         controls.setGravity(Gravity.CENTER_VERTICAL);
-        row.addView(controls);
+        LinearLayout.LayoutParams controlsParams = new LinearLayout.LayoutParams(-2, -2);
+        if (stackControls) {
+            controlsParams.topMargin = dp(8);
+            controlsParams.gravity = Gravity.END;
+        }
+        row.addView(controls, controlsParams);
 
-        TextView count = CatUi.pill(activity, "×1", Color.rgb(45, 52, 72));
-        controls.addView(count, new LinearLayout.LayoutParams(dp(46), dp(38)));
+        TextView count = CatUi.pill(activity, "×1", CatUi.SURFACE_3);
+        controls.addView(count, new LinearLayout.LayoutParams(-2, -2));
 
-        TextView play = CatUi.pill(activity, "START", Color.rgb(69, 91, 198));
-        play.setTextSize(10);
-        play.setLetterSpacing(0.06f);
+        TextView play = CatUi.pill(activity, "Open", CatUi.ACCENT);
+        play.setTextSize(12);
+        play.setTextColor(CatUi.ON_ACCENT);
+        play.setMinHeight(dp(48));
+        count.setMinHeight(dp(48));
+        count.setMinWidth(dp(48));
         play.setContentDescription("Start app");
-        LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(dp(68), dp(44));
+        LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(-2, -2);
         pp.leftMargin = dp(7);
         controls.addView(play, pp);
 
@@ -123,8 +139,10 @@ public final class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
 
         int rule = AppTaskRules.get(activity, app.packageName);
         holder.count.setText("×" + rule);
+        holder.count.setContentDescription("Task count for " + app.label + ": " + rule);
+        holder.play.setContentDescription("Open " + app.label);
         holder.count.setBackground(CatUi.shape(activity,
-                rule > 1 ? Color.rgb(61, 75, 145) : Color.rgb(45, 52, 72), 999));
+                rule > 1 ? 0xFF44345D : CatUi.SURFACE_3, 999));
 
         holder.count.setOnClickListener(v ->
                 activity.askTaskRule(app, () -> {

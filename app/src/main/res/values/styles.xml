@@ -1,4 +1,4 @@
 <resources>
-<style name="Theme.MultiTaskLauncher" parent="Theme.AppCompat.DayNight.NoActionBar"><item name="android:windowLightStatusBar">false</item><item name="android:navigationBarColor">#0B0D12</item><item name="android:statusBarColor">#0B0D12</item><item name="android:windowBackground">#0B0D12</item><item name="colorAccent">#6D8CFF</item></style>
+<style name="Theme.MultiTaskLauncher" parent="Theme.AppCompat.DayNight.NoActionBar"><item name="android:windowLightStatusBar">false</item><item name="android:navigationBarColor">@color/mtl_bg</item><item name="android:statusBarColor">@color/mtl_bg</item><item name="android:windowBackground">@color/mtl_bg</item><item name="colorAccent">@color/mtl_accent</item></style>
 <style name="Theme.MultiTaskLauncher.Transparent" parent="Theme.AppCompat.DayNight.NoActionBar"><item name="android:windowIsTranslucent">true</item><item name="android:windowBackground">@android:color/transparent</item><item name="android:backgroundDimEnabled">false</item></style>
 </resources>
